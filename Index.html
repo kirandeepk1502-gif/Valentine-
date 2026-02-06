@@ -1,0 +1,132 @@
+# Valentine-
+Will you be my Valentine💝
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Will You Be My Valentine?</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Georgia', serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      text-align: center;
+      max-width: 420px;
+      animation: fadeIn 1.8s ease;
+      position: relative;
+    }
+
+    h1 {
+      color: #c9184a;
+      font-size: 28px;
+    }
+
+    p {
+      color: #555;
+      font-size: 18px;
+      margin-top: 15px;
+      line-height: 1.4;
+    }
+
+    .buttons {
+      margin-top: 30px;
+      position: relative;
+      height: 60px;
+    }
+
+    button {
+      padding: 14px 28px;
+      font-size: 17px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+      margin-right: 10px;
+    }
+
+    #yesBtn:hover {
+      background: #c9184a;
+      transform: scale(1.05);
+    }
+
+    #noBtn {
+      background: #adb5bd;
+      color: white;
+      position: absolute;
+    }
+
+    .message {
+      margin-top: 25px;
+      font-size: 20px;
+      color: #c9184a;
+      display: none;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Will You Be My Valentine? 💖</h1>
+
+    <p>
+      Every day with you feels warmer,  
+      kinder, and more beautiful.  
+      So here’s my heart asking yours…
+    </p>
+
+    <div class="buttons">
+      <button id="yesBtn" onclick="sayYes()">YES 💘</button>
+      <button id="noBtn" onmouseover="moveNo()">NO 🙃</button>
+    </div>
+
+    <div class="message" id="loveMessage">
+      You just made my heart incredibly happy ❤️  
+      Happy Valentine’s Day, my love.
+    </div>
+  </div>
+
+  <script>
+    function sayYes() {
+      document.getElementById("loveMessage").style.display = "block";
+    }
+
+    function moveNo() {
+      const noBtn = document.getElementById("noBtn");
+      const card = document.querySelector(".card");
+
+      const maxX = card.clientWidth - noBtn.offsetWidth;
+      const maxY = card.clientHeight - noBtn.offsetHeight;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+  </script>
+
+</body>
+</html>
